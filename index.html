@@ -1,0 +1,63 @@
+.btn{
+  width:100%;
+  padding:18px 18px;              /* MÁS GRANDE */
+  border-radius: 18px;
+  border:0;
+  cursor:pointer;
+  font-weight:1000;
+  font-size:16px;                 /* MÁS GRANDE */
+  color:#06101f;
+  text-decoration:none;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+
+  background: linear-gradient(135deg, var(--p4), var(--p2)); /* VERDE + CYAN */
+  box-shadow:
+    0 24px 80px rgba(34,197,94,.22),
+    0 18px 60px rgba(0,212,255,.18);
+  transition: transform .10s ease, opacity .2s ease, filter .2s ease;
+  position:relative;
+  overflow:hidden;
+
+  /* ring/halo */
+  outline: 2px solid rgba(34,197,94,.25);
+  outline-offset: 2px;
+
+  animation: ctaPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ctaPulse{
+  0%,100%{ transform: translateY(0); filter: brightness(1); }
+  50%{ transform: translateY(-1px); filter: brightness(1.08); }
+}
+
+.btn:before{
+  content:"";
+  position:absolute; inset:-60%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.65), transparent 45%);
+  transform: rotate(18deg);
+  opacity:.35;
+  pointer-events:none;
+}
+
+.btn:after{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 50%, rgba(34,197,94,.30), transparent 55%);
+  filter: blur(10px);
+  opacity:.9;
+  pointer-events:none;
+}
+
+.btn:hover{
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.08);
+}
+
+.btn:active{
+  transform: translateY(0px) scale(0.995);
+}
